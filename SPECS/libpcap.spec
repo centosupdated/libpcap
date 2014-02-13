@@ -1,17 +1,18 @@
 Name: libpcap
 Epoch: 14
-Version: 1.5.0
-Release: 1.20131108git459712e%{?dist}
+Version: 1.5.3
+Release: 3%{?dist}
 Summary: A system-independent interface for user-level packet capture
 Group: Development/Libraries
 License: BSD with advertising
 URL: http://www.tcpdump.org
-BuildRequires: glibc-kernheaders >= 2.2.0 bison flex bluez-libs-devel
+BuildRequires: glibc-kernheaders >= 2.2.0 bison flex bluez-libs-devel git
 
-Source:  libpcap-1.5.0-20131108git459712e.tar.gz
+Source:  http://www.tcpdump.org/release/%{name}-%{version}.tar.gz
 Patch1:  libpcap-man.patch
 Patch2:  libpcap-multilib.patch
 Patch3:  libpcap-s390.patch
+Patch4:  0001-NFLOG-don-t-crash-trying-to-filter-at-link-layer.patch
 
 %description
 Libpcap provides a portable framework for low-level network
@@ -43,11 +44,7 @@ This package provides the libraries, include files, and other
 resources needed for developing libpcap applications.
 
 %prep
-%setup -q
-
-%patch1 -p1 -b .man
-%patch2 -p1 -b .multilib
-%patch3 -p1 -b .s390
+%autosetup -S git
 
 #sparc needs -fPIC
 %ifarch %{sparc}
@@ -84,6 +81,18 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libpcap.a
 %{_mandir}/man5/pcap*.5*
 
 %changelog
+* Thu Feb 13 2014 Michal Sekletar <msekleta@redhat.com> - 14:1.5.3-3
+- don't crash when trying to filter on interface with NFLOG link layer type (#1062511)
+
+* Fri Jan 24 2014 Daniel Mach <dmach@redhat.com> - 14:1.5.3-2
+- Mass rebuild 2014-01-24
+
+* Wed Jan 15 2014 Michal Sekletar <msekleta@redhat.com> - 14:1.5.3-1
+- update to 1.5.3
+
+* Fri Dec 27 2013 Daniel Mach <dmach@redhat.com> - 14:1.5.0-2.20131108git459712e
+- Mass rebuild 2013-12-27
+
 * Fri Nov 08 2013 Michal Sekletar <msekleta@redhat.com> - 14:1.5.0-1.20131108git459712e
 - update to snapshot 20131108git459712e (#1026856)
 
