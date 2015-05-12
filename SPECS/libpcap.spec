@@ -1,7 +1,7 @@
 Name: libpcap
 Epoch: 14
 Version: 1.5.3
-Release: 3%{?dist}.1
+Release: 4%{?dist}.2
 Summary: A system-independent interface for user-level packet capture
 Group: Development/Libraries
 License: BSD with advertising
@@ -14,6 +14,8 @@ Patch2:  libpcap-multilib.patch
 Patch3:  libpcap-s390.patch
 Patch4:  0001-NFLOG-don-t-crash-trying-to-filter-at-link-layer.patch
 Patch5:  0001-pcap-linux-don-t-use-TPACKETV3-for-memory-mmapped-ca.patch
+Patch6:  0001-Make-sure-the-userland-filtering-happens-correctly-o.patch
+Patch7:  0001-bpf-increase-snaplen-if-doing-cooked-mode-userspace-.patch
 
 %description
 Libpcap provides a portable framework for low-level network
@@ -82,8 +84,15 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libpcap.a
 %{_mandir}/man5/pcap*.5*
 
 %changelog
-* Tue Dec  2 2014 Michal Sekletar <msekleta@redhat.com> - 14:1.5.3-3.1
-- disable TPACKET_V3 memory mapped packet capture on AF_PACKET socket, use TPACKET_V2 instead (#1169773)
+* Mon Apr 20 2015 Michal Sekletar <msekleta@redhat.com> - 14:1.5.3-4.2
+- make sure that userland bpf filter interpreter is given snaplen such that size of
+  cooked header is accounted for (#1207666)
+
+* Tue Mar 31 2015 Michal Sekletar <msekleta@redhat.com> - 14:1.5.3-4.1
+- display also first packet when capturing in cooked mode (#1207666)
+
+* Tue Dec  2 2014 Michal Sekletar <msekleta@redhat.com> - 14:1.5.3-4
+- disable TPACKET_V3 memory mapped packet capture on AF_PACKET socket, use TPACKET_V2 instead (#1085096)
 
 * Thu Feb 13 2014 Michal Sekletar <msekleta@redhat.com> - 14:1.5.3-3
 - don't crash when trying to filter on interface with NFLOG link layer type (#1062511)
