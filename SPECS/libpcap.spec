@@ -1,7 +1,7 @@
 Name: libpcap
 Epoch: 14
 Version: 1.5.3
-Release: 9%{?dist}
+Release: 11%{?dist}
 Summary: A system-independent interface for user-level packet capture
 Group: Development/Libraries
 License: BSD with advertising
@@ -27,6 +27,8 @@ Patch15: 0001-Add-names-for-DLT_NETLINK.patch
 Patch16: 0001-Fix-link-type-for-nlmon.patch
 Patch17: 0001-bpf-make-sure-sll-header-size-if-accounted-for.patch
 Patch18: 0006-Bound-tpacketv2-to-64k.patch
+Patch19: 0007-Add-support-for-AF_VSOCK.patch
+Patch20: 0008-Vlan-tpid-handling.patch
 
 
 %description
@@ -96,6 +98,12 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libpcap.a
 %{_mandir}/man5/pcap*.5*
 
 %changelog
+* Tue Oct 17 2017 Michal Ruprich - 14:1.5.3-11
+- Resolves: #1427251 - tcpdump incorrectly shows 0x8100 tag for 802.1ad frames
+
+* Tue Aug 15 2017 Martin Sehnoutka <msehnout@redhat.com> - 14:1.5.3-10
+- Add support for AF_VSOCK
+
 * Mon May 29 2017 Martin Sehnoutka <msehnout@redhat.com> - 14:1.5.3-9
 - Bound packet size to 64k
 
