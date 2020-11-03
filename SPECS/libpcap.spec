@@ -1,7 +1,7 @@
 Name:     libpcap
 Epoch:    14
-Version:  1.9.0
-Release:  3%{?dist}
+Version:  1.9.1
+Release:  4%{?dist}
 Summary:  A system-independent interface for user-level packet capture
 License:  BSD with advertising
 URL:      http://www.tcpdump.org
@@ -17,6 +17,7 @@ Source:  http://www.tcpdump.org/release/%{name}-%{version}.tar.gz
 Patch0001:      0001-man-tcpdump-and-tcpslice-have-manpages-in-man8.patch
 Patch0002:      0002-pcap-config-mitigate-multilib-conflict.patch
 Patch0003:      0003-pcap-linux-apparently-ctc-interfaces-on-s390-has-eth.patch
+Patch0004:      0004-invalid-IPv4-address.patch
 
 %description
 Libpcap provides a portable framework for low-level network
@@ -84,6 +85,21 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libpcap.a
 %{_mandir}/man5/pcap*.5*
 
 %changelog
+* Fri May 22 2020 Michal Ruprich <michalruprich@gmail.com> - 14:1.9.1-4
+- Related: #1806422 - Building libpcap to side-tag for tcpdump
+
+* Fri May 22 2020 Michal Ruprich <michalruprich@gmail.com> - 14:1.9.1-3
+- Related: #1743650 - reverting rdma changes due to unresolved dependency loop
+
+* Wed May 06 2020 Michal Ruprich <michalruprich@gmail.com> - 14:1.9.1-2
+- Related: #1806422 - Building libpcap to side-tag for tcpdump
+
+* Thu Apr 09 2020 Michal Ruprich <michalruprich@gmail.com> - 14:1.9.1-1
+- Resolves: #1806422 - rebase libpcap to version 1.9.1
+- Resolves: #1743650 - [RFE] enable inbox support for sniffing offloaded (RDMA) traffic with tcpdump
+- Resolves: #1785330 - Invalid IPv4 addresses are accepted without reporting even a warning
+- Resolves: #1792208 - Resource exhaustion while PHB header length validation
+
 * Wed Jul 03 2019 Michal Ruprich <mruprich@redhat.com> - 14:1.9.0-3
 - Resolves: #1708397 - Move libpcap.pc to libpcap-devel
 - Removing obsolete group tag
