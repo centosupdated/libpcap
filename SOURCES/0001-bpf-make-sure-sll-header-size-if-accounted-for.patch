@@ -23,15 +23,6 @@ index a5b8953..f7f2aae 100644
                          return 0;
          }
  
-@@ -4316,7 +4316,7 @@ static int pcap_handle_packet_mmap(
- 	/* get required packet info from ring header */
- 	pcaphdr.ts.tv_sec = tp_sec;
- 	pcaphdr.ts.tv_usec = tp_usec;
--	pcaphdr.caplen = tp_snaplen;
-+	pcaphdr.caplen = snaplen;
- 	pcaphdr.len = tp_len;
- 
- 	/* if required build in place the sll header*/
 @@ -4329,7 +4329,7 @@ static int pcap_handle_packet_mmap(
  #if defined(HAVE_TPACKET2) || defined(HAVE_TPACKET3)
  	if (tp_vlan_tci_valid &&

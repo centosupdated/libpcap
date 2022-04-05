@@ -1,7 +1,7 @@
 Name: libpcap
 Epoch: 14
 Version: 1.5.3
-Release: 12%{?dist}
+Release: 13%{?dist}
 Summary: A system-independent interface for user-level packet capture
 Group: Development/Libraries
 License: BSD with advertising
@@ -97,6 +97,9 @@ rm -f $RPM_BUILD_ROOT%{_libdir}/libpcap.a
 %{_mandir}/man5/pcap*.5*
 
 %changelog
+* Wed Mar 02 2022 Michal Ruprich <mruprich@redhat.com> - 14:1.5.3-13
+- Resolves: #2027937 - libpcap 1.5.3 with distro patch applied writes pcap file with broken pkthdr
+
 * Wed Jul 24 2019 Michal Ruprich <mruprich@redhat.com> - 14:1.5.3-12
 - Resolves: #1596834 - Re-enable TPACKET_V3 to fix silent packet drops
 
